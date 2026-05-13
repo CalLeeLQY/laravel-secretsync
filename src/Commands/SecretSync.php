@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace UmarJimoh\SecretSync\Commands;
 
 use Illuminate\Console\Command;
-use UmarJimoh\SecretSync\Providers\InfisicalProvider;
-use UmarJimoh\SecretSync\Providers\DopplerProvider;
 use UmarJimoh\SecretSync\Facades\SecretSync as FacadeSecretSync;
+use UmarJimoh\SecretSync\Support\SecretProviderFactory;
 
 class SecretSync extends Command
 {
@@ -38,11 +37,7 @@ class SecretSync extends Command
         }
 
         $providerKey = config('secretsync.provider');
-        $provider = match ($providerKey) {
-            'infisical' => new InfisicalProvider(),
-            'doppler' => new DopplerProvider(),
-            default => null,
-        };
+        $provider = SecretProviderFactory::make($providerKey);
 
         if ($provider) {
             $secrets = FacadeSecretSync::secretSyncService($provider);

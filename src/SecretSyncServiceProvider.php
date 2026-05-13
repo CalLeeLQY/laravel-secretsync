@@ -5,6 +5,8 @@ namespace UmarJimoh\SecretSync;
 
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\Route;
+use UmarJimoh\SecretSync\Http\Controllers\SecretSyncWebhookController;
 
 class SecretSyncServiceProvider extends ServiceProvider
 {
@@ -22,6 +24,10 @@ class SecretSyncServiceProvider extends ServiceProvider
         $this->publishes([
             dirname(__DIR__) . '/config/secretsync.php' => config_path('secretsync.php'),
         ], 'config');
+
+        Route::post('/secretsync/webhook/{secretPath}', SecretSyncWebhookController::class)
+            ->where('secretPath', '.*')
+            ->name('secretsync.webhook');
 
         \Illuminate\Support\Facades\Event::listen(CommandStarting::class, function(CommandStarting $event) {
             if(in_array($event->command, ['optimize'])) {

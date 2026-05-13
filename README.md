@@ -52,6 +52,26 @@ INFISICAL_ENV=
 INFISICAL_WORK_ID="your-infisical-project-id"
 ```
 
+**Infisical Webhook Auto-Sync (Optional)**
+
+You can let Infisical trigger a sync automatically by enabling the webhook endpoint:
+
+```bash
+INFISICAL_WEBHOOK_ENABLED=true
+INFISICAL_WEBHOOK_LOGGING=true
+INFISICAL_WEBHOOK_SECRET_PATH="your-webhook-path"
+INFISICAL_WEBHOOK_SECRET_KEY="your-infisical-webhook-secret"
+INFISICAL_WEBHOOK_SIGNATURE_TOLERANCE=300
+```
+
+Configure Infisical to send webhook events to:
+
+```text
+POST /secretsync/webhook/{secretPath}
+```
+
+The `{secretPath}` value must match `INFISICAL_WEBHOOK_SECRET_PATH`. SecretSync validates the `x-infisical-signature` header with the configured `INFISICAL_WEBHOOK_SECRET_KEY` before reusing the same sync flow as `php artisan secretsync`.
+
 **Doppler Configuration (new in v1.2.0)**
 
 ```bash

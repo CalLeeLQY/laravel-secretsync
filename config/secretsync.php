@@ -61,6 +61,13 @@ return [
         'api_endpoint' => env('INFISICAL_API_ENDPOINT', null),
         'env' => env('INFISICAL_ENV', null),
         'workspace_id' => env('INFISICAL_WORK_ID', null),
+        'webhook' => [
+            'enabled' => (bool) env('INFISICAL_WEBHOOK_ENABLED', false),
+            'logging' => (bool) env('INFISICAL_WEBHOOK_LOGGING', true),
+            'secret_path' => env('INFISICAL_WEBHOOK_SECRET_PATH', null),
+            'secret_key' => env('INFISICAL_WEBHOOK_SECRET_KEY', null),
+            'signature_tolerance' => (int) env('INFISICAL_WEBHOOK_SIGNATURE_TOLERANCE', 300),
+        ],
     ],
 
     /*
